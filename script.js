@@ -419,8 +419,8 @@ const COURSES = [
 const HOURS = {
   expert: {
     duration:'80 Hours',
-    theory:'35 Hours',
-    practical:'45 Hours'
+    theory:'40 Hours',
+    practical:'40 Hours'
   },
 
   professional: {
@@ -438,50 +438,50 @@ const HOURS = {
 
 
 /* =====================================================
-   STAT ROW
+   EXTRA ICONS (used by index.html + cards)
    ===================================================== */
 
-function statRow(course) {
+Object.assign(ICONS, {
 
-  const h = HOURS[course.category];
+  phone: `<svg viewBox="0 0 24 24" fill="none"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
 
-  return `
-    <hr class="card-divider">
+  pin: `<svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.7"/></svg>`,
 
-    <div class="card-stats">
+  search: `<svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
 
-      <div class="card-stat">
-        <span class="card-stat-label">
-          ${ICONS.clock} Duration
-        </span>
+  bot: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M12 8V4" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="3" r="1" fill="currentColor"/><path d="M9 14v1M15 14v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
 
-        <span class="card-stat-value">
-          ${h.duration}
-        </span>
-      </div>
+  briefcase: `<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M12 12v3" stroke="currentColor" stroke-width="1.7"/></svg>`,
 
-      <div class="card-stat">
-        <span class="card-stat-label">
-          ${ICONS.book} Theory
-        </span>
+  cloud: `<svg viewBox="0 0 24 24" fill="none"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`
+});
 
-        <span class="card-stat-value">
-          ${h.theory}
-        </span>
-      </div>
 
-      <div class="card-stat">
-        <span class="card-stat-label">
-          ${ICONS.wrench} Practical
-        </span>
+/* readable names for the card tag */
+const DOMAIN_LABEL = {
+  drafting:   'CAD Drafting',
+  product:    'Product Design',
+  simulation: 'CAE Simulation',
+  bim:        'BIM',
+  render:     'Visualization',
+  structural: 'Structural',
+  project:    'Project Controls',
+  concept:    'Concept Modeling',
+  mep:        'MEP Design',
+  ev:         'Electric Vehicles',
+  drone:      'Drone Systems'
+};
 
-        <span class="card-stat-value">
-          ${h.practical}
-        </span>
-      </div>
+function esc(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
 
-    </div>
-  `;
+/* '40 Hours' -> 40 */
+function hrsNum(str) {
+  const n = parseInt(str, 10);
+  return isNaN(n) ? 0 : n;
 }
 
 
@@ -491,102 +491,85 @@ function statRow(course) {
 
 function buildCard(course, indexInRow) {
 
-  const badgeIcon = ICONS[BADGE_ICON[course.category]];
+  const h = HOURS[course.category];
 
-  const delay = (indexInRow % 3) * 120;
+  const th = hrsNum(h.theory);
+  const pr = hrsNum(h.practical);
+  const total = th + pr || 1;
+
+  const href = 'course.html?id=' + encodeURIComponent(course.id);
+  const label = DOMAIN_LABEL[course.domain] || course.domain;
 
   const card = document.createElement('article');
 
   card.className = 'course-card';
-
   card.dataset.category = course.category;
 
+  card.dataset.search = [
+    course.title, label, BADGE_LABEL[course.category],
+    course.skills.join(' '), course.tools.join(' ')
+  ].join(' ').toLowerCase();
+
   card.setAttribute('data-aos', 'fade-up');
-
-  card.setAttribute(
-    'data-aos-delay',
-    String(delay)
-  );
-
-  card.setAttribute(
-    'data-aos-duration',
-    '600'
-  );
-
-  card.setAttribute(
-    'data-aos-once',
-    'true'
-  );
-
+  card.setAttribute('data-aos-delay', String((indexInRow % 3) * 110));
+  card.setAttribute('data-aos-duration', '600');
+  card.setAttribute('data-aos-once', 'true');
 
   card.innerHTML = `
 
-    <span class="corner-br" aria-hidden="true"></span>
+    <a class="card-media" href="${href}" tabindex="-1" aria-hidden="true">
 
-    <span class="corner-bl" aria-hidden="true"></span>
-
-
-    <div class="card-media">
+      <span class="card-fallback">${ICONS[course.domain] || ''}</span>
 
       <img
-        class="course-card-image"
+        class="card-img"
         src="${course.image}"
-        alt="${course.title}"
+        alt=""
         loading="lazy"
+        onerror="this.remove()"
       >
 
-      <span
-        class="card-media-grid"
-        aria-hidden="true">
-      </span>
-
-
-      <span class="card-badge badge-${course.category}">
-        ${badgeIcon}
+      <span class="card-level level-${course.category}">
+        ${ICONS[BADGE_ICON[course.category]]}
         ${BADGE_LABEL[course.category]}
       </span>
 
+      <span class="card-hours">${ICONS.clock} ${hrsNum(h.duration)} hrs</span>
 
-      <span class="card-media-icon">
-        ${ICONS[course.domain]}
-      </span>
-
-
-      <span class="card-domain-tag">
-        ${ICONS[course.domain]}
-      </span>
-
-    </div>
-
+    </a>
 
     <div class="card-body">
 
-      <h3 class="card-title">
-        ${course.title}
-      </h3>
+      <span class="card-domain">
+        ${ICONS[course.domain] || ''} ${esc(label)}
+      </span>
 
+      <h3 class="card-title">${esc(course.title)}</h3>
 
-      <p class="card-desc">
-        ${course.desc}
-      </p>
+      <p class="card-desc">${esc(course.desc)}</p>
 
+      <ul class="card-tools">
+        ${course.tools.map(t => `<li>${esc(t)}</li>`).join('')}
+      </ul>
 
-      ${statRow(course)}
+      <div class="card-split">
+        <div class="bar" aria-hidden="true">
+          <i class="t" style="width:${(th / total * 100).toFixed(1)}%"></i>
+          <i class="p" style="width:${(pr / total * 100).toFixed(1)}%"></i>
+        </div>
+        <div class="labels">
+          <span><s class="t"></s>Theory <b>${th}h</b></span>
+          <span><s class="p"></s>Practical <b>${pr}h</b></span>
+        </div>
+      </div>
 
-
-      <button
-        class="card-cta"
-        type="button"
-        data-id="${course.id}"
-      >
+      <a class="card-cta" href="${href}">
         View Program
         ${ICONS.arrow}
-      </button>
+      </a>
 
     </div>
-
   `;
-
 
   return card;
 }
@@ -598,29 +581,14 @@ function buildCard(course, indexInRow) {
 
 function renderAll() {
 
-  [
-    'expert',
-    'professional',
-    'master'
-  ].forEach(cat => {
+  ['expert', 'professional', 'master'].forEach(cat => {
 
-    const grid =
-      document.getElementById(`grid-${cat}`);
-
-    const frag =
-      document.createDocumentFragment();
-
+    const grid = document.getElementById(`grid-${cat}`);
+    const frag = document.createDocumentFragment();
 
     COURSES
       .filter(c => c.category === cat)
-      .forEach((c, i) => {
-
-        frag.appendChild(
-          buildCard(c, i)
-        );
-
-      });
-
+      .forEach((c, i) => frag.appendChild(buildCard(c, i)));
 
     grid.appendChild(frag);
 
@@ -630,263 +598,172 @@ function renderAll() {
 
 
 /* =====================================================
-   FILTERING
+   COUNTS (tabs, hero tracks, headings)
    ===================================================== */
 
-function applyFilter(filter) {
+function updateCounts() {
 
-  const cards =
-    document.querySelectorAll('.course-card');
+  const counts = {
+    all: COURSES.length,
+    expert: COURSES.filter(c => c.category === 'expert').length,
+    professional: COURSES.filter(c => c.category === 'professional').length,
+    master: COURSES.filter(c => c.category === 'master').length
+  };
 
-  const blocks =
-    document.querySelectorAll('.category-block');
+  document.querySelectorAll('[data-count]').forEach(el => {
+    el.textContent = counts[el.dataset.count];
+  });
 
-  let visibleCount = 0;
+  document.querySelectorAll('.js-total').forEach(el => {
+    el.textContent = counts.all;
+  });
 
+}
+
+
+/* =====================================================
+   FILTER + SEARCH
+   ===================================================== */
+
+const state = { filter: 'all', query: '' };
+
+function applyFilters() {
+
+  const q = state.query.trim().toLowerCase();
+
+  const cards = document.querySelectorAll('.course-card');
+  const blocks = document.querySelectorAll('.category-block');
+
+  let visible = 0;
 
   cards.forEach(card => {
 
-    const match =
-      filter === 'all' ||
-      card.dataset.category === filter;
+    const levelOk =
+      state.filter === 'all' ||
+      card.dataset.category === state.filter;
 
-    card.classList.toggle(
-      'is-hidden',
-      !match
-    );
+    const textOk = !q || card.dataset.search.includes(q);
 
-    if (match) {
-      visibleCount++;
-    }
+    const match = levelOk && textOk;
+
+    card.classList.toggle('is-hidden', !match);
+
+    if (match) visible++;
 
   });
-
 
   blocks.forEach(block => {
-
-    const cat =
-      block.dataset.block;
-
-    block.classList.toggle(
-      'is-hidden',
-      !(filter === 'all' || filter === cat)
-    );
-
+    const has = block.querySelector('.course-card:not(.is-hidden)');
+    block.classList.toggle('is-hidden', !has);
   });
 
+  document.getElementById('emptyState').hidden = visible !== 0;
 
-  document.getElementById(
-    'emptyState'
-  ).hidden = visibleCount !== 0;
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.classList.toggle('is-active', btn.dataset.filter === state.filter);
+  });
 
+  const note = document.getElementById('resultNote');
 
-  document
-    .querySelectorAll('.filter-btn')
-    .forEach(btn => {
-
-      btn.classList.toggle(
-        'is-active',
-        btn.dataset.filter === filter
-      );
-
-    });
-
+  note.textContent =
+    (q || state.filter !== 'all')
+      ? `Showing ${visible} of ${COURSES.length} programs`
+      : '';
 
   refreshAOS();
 }
 
+function setFilter(filter, scroll) {
 
-/* =====================================================
-   FILTER INIT
-   ===================================================== */
+  state.filter = filter;
+
+  applyFilters();
+
+  if (scroll) {
+    const target = document.getElementById('toolbar');
+    const y = target.getBoundingClientRect().top + window.scrollY - 150;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+}
 
 function initFilters() {
 
-  document
-    .getElementById('filterNav')
-    .addEventListener('click', e => {
+  /* level tabs */
+  document.getElementById('filterNav').addEventListener('click', e => {
+    const btn = e.target.closest('.tab');
+    if (!btn) return;
+    setFilter(btn.dataset.filter, false);
+  });
 
-      const btn =
-        e.target.closest('.filter-btn');
+  /* hero track cards */
+  document.getElementById('tracks').addEventListener('click', e => {
+    const btn = e.target.closest('.track');
+    if (!btn) return;
+    setFilter(btn.dataset.filter, true);
+  });
 
-      if (!btn) return;
+  /* footer track links */
+  document.querySelectorAll('[data-filter-link]').forEach(a => {
+    a.addEventListener('click', () => setFilter(a.dataset.filterLink, false));
+  });
 
-      applyFilter(
-        btn.dataset.filter
-      );
+  /* search */
+  const input = document.getElementById('searchInput');
+  let timer;
 
-    });
-
-}
-
-
-/* =====================================================
-   MODAL
-   ===================================================== */
-
-function openModal(course) {
-
-  const h =
-    HOURS[course.category];
-
-
-  document.getElementById(
-    'modalTitle'
-  ).textContent = course.title;
-
-
-  document.getElementById(
-    'modalDesc'
-  ).textContent = course.desc;
-
-
-  document.getElementById(
-    'modalDuration'
-  ).textContent = h.duration;
-
-
-  document.getElementById(
-    'modalTheory'
-  ).textContent = h.theory;
-
-
-  document.getElementById(
-    'modalPractical'
-  ).textContent = h.practical;
-
-
-  document.getElementById(
-    'modalBadge'
-  ).textContent =
-    BADGE_LABEL[course.category];
-
-
-  document.getElementById(
-    'modalIcon'
-  ).innerHTML =
-    ICONS[course.domain];
-
-
-  const skillsList =
-    document.getElementById('modalSkills');
-
-
-  skillsList.innerHTML =
-    course.skills
-      .map(s => `<li>${s}</li>`)
-      .join('');
-
-
-  const toolsList =
-    document.getElementById('modalTools');
-
-
-  toolsList.innerHTML =
-    course.tools
-      .map(t => `<li>${t}</li>`)
-      .join('');
-
-
-  const overlay =
-    document.getElementById('modalOverlay');
-
-
-  overlay.classList.add('is-open');
-
-
-  document.body.style.overflow =
-    'hidden';
-
-
-  document
-    .getElementById('modalClose')
-    .focus();
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      state.query = input.value;
+      applyFilters();
+    }, 120);
+  });
 
 }
 
 
 /* =====================================================
-   CLOSE MODAL
+   ICONS IN STATIC HTML  (data-ico="phone")
    ===================================================== */
 
-function closeModal() {
-
-  document
-    .getElementById('modalOverlay')
-    .classList.remove('is-open');
-
-
-  document.body.style.overflow = '';
-
+function initStaticIcons() {
+  document.querySelectorAll('[data-ico]').forEach(el => {
+    el.innerHTML = ICONS[el.dataset.ico] || '';
+  });
 }
 
 
 /* =====================================================
-   MODAL INIT
+   CONTACT (reads config.js when present)
    ===================================================== */
 
-function initModal() {
+function initContact() {
 
-  document
-    .getElementById('catalog')
-    .addEventListener('click', e => {
+  if (typeof SITE_CONFIG === 'undefined') return;
 
-      const btn =
-        e.target.closest('.card-cta');
+  const tel = 'tel:+' + SITE_CONFIG.whatsapp;
 
-      if (!btn) return;
-
-
-      const course =
-        COURSES.find(
-          c => c.id === btn.dataset.id
-        );
-
-
-      if (course) {
-        openModal(course);
-      }
-
-    });
-
-
-  document
-    .getElementById('modalClose')
-    .addEventListener(
-      'click',
-      closeModal
+  const wa =
+    'https://wa.me/' + SITE_CONFIG.whatsapp +
+    '?text=' + encodeURIComponent(
+      'Hi SkillCert Global, I want to know about your programs.'
     );
 
+  document.querySelectorAll('.js-phone').forEach(el => {
+    el.textContent = SITE_CONFIG.phoneDisplay;
+  });
 
-  document
-    .getElementById('modalOverlay')
-    .addEventListener('click', e => {
+  document.querySelectorAll('.js-phone-link').forEach(el => {
+    el.setAttribute('href', tel);
+  });
 
-      if (
-        e.target.id === 'modalOverlay'
-      ) {
-        closeModal();
-      }
+  document.querySelectorAll('.js-location').forEach(el => {
+    el.textContent = SITE_CONFIG.location;
+  });
 
-    });
-
-
-  document.addEventListener(
-    'keydown',
-    e => {
-
-      if (
-        e.key === 'Escape' &&
-        document
-          .getElementById('modalOverlay')
-          .classList
-          .contains('is-open')
-      ) {
-        closeModal();
-      }
-
-    }
-  );
+  document.querySelectorAll('.js-wa').forEach(el => {
+    el.setAttribute('href', wa);
+  });
 
 }
 
@@ -897,38 +774,21 @@ function initModal() {
 
 function initAOS() {
 
-  if (typeof AOS === 'undefined') {
-    return;
-  }
-
+  if (typeof AOS === 'undefined') return;
 
   AOS.init({
-
     duration: 650,
-
     easing: 'ease-out-cubic',
-
     once: true,
-
     offset: 60
-
   });
 
 }
 
-
-/* =====================================================
-   REFRESH AOS
-   ===================================================== */
-
 function refreshAOS() {
 
-  if (
-    typeof AOS !== 'undefined'
-  ) {
-
+  if (typeof AOS !== 'undefined') {
     AOS.refresh();
-
   }
 
 }
@@ -936,19 +796,24 @@ function refreshAOS() {
 
 /* =====================================================
    INIT
+   (script.js is also loaded by course.html, which has
+    no #catalog, so nothing runs there)
    ===================================================== */
 
-document.addEventListener(
-  'DOMContentLoaded',
-  () => {
+document.addEventListener('DOMContentLoaded', () => {
 
-    renderAll();
+  if (!document.getElementById('catalog')) return;
 
-    initFilters();
+  renderAll();
 
-    initModal();
+  updateCounts();
 
-    initAOS();
+  initStaticIcons();
 
-  }
-);
+  initContact();
+
+  initFilters();
+
+  initAOS();
+
+});

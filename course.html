@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Details | SkillCert Global</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="icon" type="image/webp" href="assets/skillcert-logo.webp">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="cd-header">
+  <div class="cd-header-inner">
+    <a href="index.html" class="cd-brand">
+      <img src="logo.png" alt="SkillCert Global logo">
+    </a>
+
+    <nav class="cd-nav" aria-label="Page sections">
+      <a href="#overview">Overview</a>
+      <a href="#why">Why this course</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#careers">Careers</a>
+    </nav>
+
+    <div class="cd-header-actions">
+      <a href="index.html#catalog" class="cd-back">&larr; All Programs</a>
+      <a href="#enquiry" class="cd-cta-sm">Enquire</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="cd-hero">
+    <div class="cd-hero-grid" aria-hidden="true"></div>
+    <div class="cd-hero-glow" aria-hidden="true"></div>
+
+    <div class="cd-wrap cd-hero-inner">
+
+      <div class="cd-hero-copy">
+        <p class="cd-crumbs" data-aos="fade-down">
+          <a href="index.html#catalog">Programs</a>
+          <span>/</span>
+          <b id="cdCrumb">Expert</b>
+        </p>
+
+        <span class="cd-badge" id="cdBadge" data-aos="fade-down" data-aos-delay="80">EXPERT</span>
+
+        <h1 id="cdTitle" data-aos="fade-up" data-aos-delay="120">Course Title</h1>
+
+        <p class="cd-hero-desc" id="cdHeroDesc" data-aos="fade-up" data-aos-delay="200"></p>
+
+        <div class="cd-hero-btns" data-aos="fade-up" data-aos-delay="280">
+          <a class="cd-btn cd-btn-primary" href="#enquiry">Enquire Now</a>
+          <a class="cd-btn cd-btn-ghost" id="cdWaBtn" href="#" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+
+        <p class="cd-hero-tools" id="cdHeroTools" data-aos="fade-up" data-aos-delay="340"></p>
+      </div>
+
+      <aside class="cd-snapshot" data-aos="fade-left" data-aos-delay="200" aria-label="Program snapshot">
+        <span class="cd-snap-label">PROGRAM SNAPSHOT</span>
+
+        <div class="cd-snap-hours">
+          <strong id="cdDuration">80</strong>
+          <span>Total hours</span>
+        </div>
+
+        <div class="cd-split" aria-hidden="true">
+          <i class="t" id="cdBarTheory"></i>
+          <i class="p" id="cdBarPractical"></i>
+        </div>
+
+        <ul class="cd-split-legend">
+          <li><i class="t"></i>Theory <b id="cdTheory">—</b></li>
+          <li><i class="p"></i>Practical <b id="cdPractical">—</b></li>
+        </ul>
+
+        <p class="cd-snap-note" id="cdLevelNote"></p>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ================= CONTENT + STICKY ENQUIRY ================= -->
+  <div class="cd-wrap cd-layout">
+
+    <div class="cd-main">
+
+      <!-- 1. OVERVIEW -->
+      <section class="cd-sec" id="overview">
+        <header class="cd-sec-head" data-aos="fade-up">
+          <span class="cd-eyebrow">Overview</span>
+          <h2 class="cd-h2">Course <em>Overview</em></h2>
+        </header>
+
+        <div class="cd-prose" id="cdOverview" data-aos="fade-up" data-aos-delay="80"></div>
+
+        <div class="cd-perks">
+          <div class="cd-perk" data-aos="fade-up">
+            <span class="cd-ico" data-icon="bot"></span>
+            <div><h4>SkillCert AI SkillPilot</h4><p>Guided support for projects</p></div>
+          </div>
+          <div class="cd-perk" data-aos="fade-up" data-aos-delay="100">
+            <span class="cd-ico" data-icon="book"></span>
+            <div><h4>Practice Guide</h4><p>Structured practice &amp; questions</p></div>
+          </div>
+          <div class="cd-perk" data-aos="fade-up" data-aos-delay="200">
+            <span class="cd-ico" data-icon="briefcase"></span>
+            <div><h4>Capstone Projects</h4><p>Real-world portfolio projects</p></div>
+          </div>
+        </div>
+
+        <div class="cd-tools" id="cdToolsRow" hidden>
+          <span>Tools you will use</span>
+          <ul id="cdTools"></ul>
+        </div>
+      </section>
+
+      <!-- 2. WHY THIS COURSE -->
+      <section class="cd-sec" id="why">
+        <header class="cd-sec-head" data-aos="fade-up">
+          <span class="cd-eyebrow">Why this course</span>
+          <h2 class="cd-h2">Why This <em>Course</em></h2>
+        </header>
+        <ul class="cd-why" id="cdWhy"></ul>
+      </section>
+
+      <!-- 3. SKILLCERT ADVANTAGE -->
+      <section class="cd-sec" id="advantage">
+        <div class="cd-adv-panel" data-aos="zoom-in" data-aos-duration="800">
+          <h2 class="cd-h2 cd-h2-light">SkillCert <em>Advantage</em></h2>
+          <div class="cd-adv-grid">
+            <div class="cd-adv">
+              <span class="cd-ico" data-icon="wrench"></span>
+              <h4>Build Projects</h4>
+              <p>Hands-on capstone projects</p>
+            </div>
+            <div class="cd-adv">
+              <span class="cd-ico" data-icon="bolt"></span>
+              <h4>Faster Learning</h4>
+              <p>AI-accelerated curriculum</p>
+            </div>
+            <div class="cd-adv">
+              <span class="cd-ico" data-icon="bot"></span>
+              <h4>AI Assisted</h4>
+              <p>SkillPilot-guided practice</p>
+            </div>
+            <div class="cd-adv">
+              <span class="cd-ico" data-icon="trend"></span>
+              <h4>Industry Ready</h4>
+              <p>Job-role aligned skills</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CURRICULUM -->
+      <section class="cd-sec" id="curriculum">
+        <header class="cd-sec-head" data-aos="fade-up">
+          <span class="cd-eyebrow">Curriculum</span>
+          <h2 class="cd-h2">Key Topics <em>Covered</em></h2>
+          <p class="cd-sec-sub" id="cdTopicsSub" hidden></p>
+        </header>
+
+        <!-- Expert: numbered topic list -->
+        <ol class="cd-topics" id="cdTopics"></ol>
+
+        <!-- Professional / Master: module cards -->
+        <div class="cd-modules" id="cdModules" hidden></div>
+      </section>
+
+      <!-- 5. SKILLS -->
+      <section class="cd-sec" id="skills">
+        <header class="cd-sec-head" data-aos="fade-up">
+          <span class="cd-eyebrow">Outcomes</span>
+          <h2 class="cd-h2">Skills You Will <em>Master</em></h2>
+        </header>
+        <ul class="cd-skills" id="cdMaster"></ul>
+      </section>
+
+      <!-- 6. SUPPORT: SKILLPILOT + PRACTICE GUIDE -->
+      <section class="cd-sec" id="support">
+        <header class="cd-sec-head" data-aos="fade-up">
+          <span class="cd-eyebrow">Learning support</span>
+          <h2 class="cd-h2">Support That Keeps You <em>Moving</em></h2>
+        </header>
+
+        <div class="cd-support">
+
+          <article class="cd-card cd-pilot" data-aos="fade-up">
+            <div class="cd-card-media cd-pilot-media">
+              <!-- Put your robot image at this path (or change the path) -->
+              <img src="skillpilot.png" alt="AI SkillPilot robot assistant">
+              <span class="cd-online"><i></i> ALWAYS ONLINE</span>
+            </div>
+            <div class="cd-card-body">
+              <span class="cd-tag">AI-POWERED LEARNING</span>
+              <h3><span class="o">AI</span> SkillPilot</h3>
+              <p class="cd-card-lead">Learn faster. Finish smarter.</p>
+              <p>From doubts to task completion, your AI SkillPilot is always there, guiding you at every step.</p>
+              <p class="cd-card-strong">Don't just learn. Get it done.</p>
+            </div>
+          </article>
+
+          <article class="cd-card cd-guide" data-aos="fade-up" data-aos-delay="120">
+            <div class="cd-card-media cd-guide-media">
+              <div class="cd-book">
+                <span class="cd-ico" data-icon="book"></span>
+                <i></i>
+                <b>SkillCert<br>Practice Guide</b>
+              </div>
+            </div>
+            <div class="cd-card-body">
+              <span class="cd-tag cd-tag-blue">LEARNER RESOURCE</span>
+              <h3>SkillCert <span class="o">Practice Guide</span></h3>
+              <p class="cd-card-lead">More than a handbook. More than a workbook.</p>
+              <p>A powerful hybrid of a reference manual, practice guide, and quick-access handbook, designed to support you beyond the course.</p>
+              <p class="cd-card-strong">Learn. Practice. Refer. Anytime.</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 7. CAREERS + WHO SHOULD ENROLL -->
+      <section class="cd-sec" id="careers">
+        <div class="cd-people">
+
+          <div id="blkCareers">
+            <header class="cd-sec-head" data-aos="fade-up">
+              <span class="cd-eyebrow">Careers</span>
+              <h2 class="cd-h2 cd-h2-sm">Career <em>Outcomes</em></h2>
+            </header>
+            <ul class="cd-roles" id="cdCareers"></ul>
+          </div>
+
+          <div id="blkEnroll">
+            <header class="cd-sec-head" data-aos="fade-up">
+              <span class="cd-eyebrow">Audience</span>
+              <h2 class="cd-h2 cd-h2-sm">Who Should <em>Enroll</em></h2>
+            </header>
+            <ul class="cd-fit" id="cdEnroll"></ul>
+          </div>
+
+        </div>
+      </section>
+
+    </div><!-- /cd-main -->
+
+    <!-- ENQUIRY (sticky on desktop) -->
+    <aside class="cd-enquiry" id="enquiry" data-aos="fade-left" data-aos-duration="900">
+      <div class="cd-enq-head">
+        <h3>Enquire About This Program</h3>
+        <p>Get detailed program information</p>
+      </div>
+
+      <div class="cd-enq-body">
+        <form id="enquiryForm" novalidate>
+          <input type="text"  id="fName"  placeholder="Full Name"     required autocomplete="name">
+          <input type="tel"   id="fPhone" placeholder="Phone Number"  required autocomplete="tel" inputmode="numeric">
+          <input type="email" id="fEmail" placeholder="Email Address" required autocomplete="email">
+          <input type="text"  id="fCourse" readonly aria-label="Selected program">
+          <input type="checkbox" name="botcheck" class="cd-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="cd-send">
+            <span data-icon="send"></span> Enquire Now
+          </button>
+          <p class="cd-form-msg" id="formMsg" role="status"></p>
+        </form>
+
+        <p class="cd-enq-note">Our team will get back to you within 24 hours.</p>
+
+        <ul class="cd-enq-contact">
+          <li><span data-icon="phone"></span><a id="cdPhoneLink" href="#">—</a></li>
+          <li><span data-icon="pin"></span><span id="cdLocation">—</span></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div><!-- /cd-layout -->
+
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="cd-closing">
+    <div class="cd-wrap cd-closing-inner" data-aos="fade-up">
+      <div>
+        <h2>Ready to start <em>learning?</em></h2>
+        <p>Talk to our team about batches, fees and what this program can do for your career.</p>
+      </div>
+      <div class="cd-closing-btns">
+        <a class="cd-btn cd-btn-primary" href="#enquiry">Enquire Now</a>
+        <a class="cd-btn cd-btn-ghost" id="cdCallBtn" href="#">Call Us</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="cd-notfound" id="cdNotFound" hidden>
+    Course not found. <a href="index.html">Go back to all programs</a>
+  </p>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="cd-footer">
+  <div class="cd-wrap cd-footer-inner">
+    <span>&copy; 2026 SkillCert Global. All programs are AI-aided &amp; cloud-native.</span>
+    <span class="cd-footer-line">EXPERT · PROFESSIONAL · MASTER</span>
+  </div>
+</footer>
+
+<!-- floating button on phones/tablets -->
+<a href="#enquiry" class="cd-fab" aria-label="Enquire about this program">Enquire Now</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<!-- config.js: phone, WhatsApp number and email key (edit that file only) -->
+<script src="config.js"></script>
+<!-- script.js gives us COURSES, HOURS, BADGE_LABEL (it only builds the catalog on index.html) -->
+<script src="script.js"></script>
+<script src="course-details.js"></script>
+<script src="course.js"></script>
+</body>
+</html>
